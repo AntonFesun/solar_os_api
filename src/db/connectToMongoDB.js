@@ -1,8 +1,9 @@
 import mongoose from 'mongoose';
+import {config} from "../config.js";
 
 export const connectMongoDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URL);
+    await mongoose.connect(config.mongodbUri);
     console.log('✅ MongoDB connection established successfully');
 
   } catch (error) {
